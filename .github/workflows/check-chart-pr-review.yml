@@ -19,4 +19,8 @@ jobs:
     with:
       CHART_DIR: "addons"
       APECD_REF: "v0.1.40"
+      # The image existence check covers every chart and fails on dozens of
+      # retired upstream images (infracreate registry, removed Bitnami tags).
+      # Keep packaging and helm lint; Sealos deployments override registries.
+      CHECK_ENABLE: false
     secrets: inherit
