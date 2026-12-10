@@ -204,6 +204,8 @@ fix_mysql_instant_ddl_tables() {
   sleep 10
 }
 
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+# The ActionSet runs this script with `bash -c`, where BASH_SOURCE is empty, so
+# fall back to $0. Tests source the file and only load the functions.
+if [[ "${BASH_SOURCE[0]:-$0}" == "$0" ]]; then
   fix_mysql_instant_ddl_tables
 fi
